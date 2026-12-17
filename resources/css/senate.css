@@ -1,0 +1,506 @@
+/* Responsive election and ballot layouts. */
+
+.senate-shell, .cv-container { width: min(100% - 40px, 1080px); margin-inline: auto; padding-inline: 0; }
+
+.senate-brand { font-size: 21px; font-weight: 700; letter-spacing: -.055em; color: #142845; }
+.brand-mark { flex: none; width: 35px; height: 35px; }
+.nav-current { color: var(--color-primary); }
+.home-content { padding-block: 28px 44px; }
+.senate-hero {
+    position: relative; isolation: isolate; overflow: hidden; display: grid;
+    grid-template-columns: 1.12fr .88fr; align-items: center; min-height: 315px;
+    background: linear-gradient(102deg,#eef5ff 0%,#c7ddff 82%); border-radius: 24px;
+    border: 1px solid #c7dafa;
+}
+.hero-copy { padding: clamp(26px,4.3vw,56px); padding-right: 8px; z-index: 1; }
+.hero-copy h1 { max-width: 600px; font-size: clamp(38px,5.1vw,68px); letter-spacing: -.068em; line-height: 1.02; font-weight: 650; margin: 14px 0 12px; color: #102a51; overflow-wrap: anywhere; }
+.hero-description { max-width: 46ch; font-size: 15px; line-height: 1.6; }
+.hero-date { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: #394e69; font-size: 13px; margin: 17px 0; }
+.hero-copy .btn { min-height: 45px; }
+.hero-picture { position: relative; display: grid; align-self: stretch; align-items: center; overflow: hidden; }
+.hero-picture img, .auth-box { width: 100%; mask-image: radial-gradient(ellipse 80% 79% at center, #000 55%, transparent 79%); }
+.hero-picture img { width: min(89%, 350px); height: 100%; max-height: 337px; justify-self: center; object-fit: contain; }
+.roster { margin-top: clamp(26px,4vw,46px); }
+.roster-heading { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 17px; }
+.roster h2, .office-title { color: var(--color-ink); font-size: clamp(23px,3vw,31px); line-height: 1.22; letter-spacing: -.052em; font-weight: 650; }
+.roster-heading > span { font-size: 13px; color: var(--color-muted); font-weight: 500; }
+.senate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.ballot-grid { margin-top: 20px; }
+.ballot-layout:not(.one-office) .senate-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.senate-card { background: #fff; border: 1px solid var(--color-hairline); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; padding: 19px 20px 8px; }
+.senate-id { display: flex; align-items: center; gap: 12px; }
+.senate-id > div { min-width: 0; }
+.senate-id img, .profile-bio img { object-position: center 42%; }
+.senate-meta { color: var(--color-muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.senate-id h3 { font-size: 18px; font-weight: 650; line-height: 1.2; margin-top: 4px; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.platform-teaser { font-size: 14px; color: var(--color-body); line-height: 1.45; margin: 16px 0; overflow-wrap: anywhere; }
+.senate-actions { border-top: 1px solid var(--color-hairline-soft); display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-top: auto; padding-top: 4px; }
+.platform-button, .select-button { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--color-primary); cursor: pointer; }
+.platform-button:hover { text-decoration: underline; }
+.select-button { padding-inline: 8px; color: var(--color-ink); }
+.pick-symbol { position: relative; width: 17px; height: 17px; border: 1.5px solid #8998ac; border-radius: 5px; }
+.senate-card:has(input:checked) { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); background: #edf4ff; }
+.select-button:has(:checked) .pick-symbol { background: var(--color-primary); border-color: var(--color-primary); }
+.select-button:has(:checked) .pick-symbol::after { content: ''; position: absolute; top: 2px; left: 5px; width: 5px; height: 9px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.select-button:has(:disabled) { color: var(--color-muted); cursor: not-allowed; }
+.select-button:has(:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 1px; border-radius: 6px; }
+.other-election, .simple-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-block: 18px; }
+.how-to { margin-top: 28px; background: white; scroll-margin-top: 5rem; }
+.simple-footer { border-top: 1px solid var(--color-hairline); color: var(--color-muted); font-size: 12px; background: #fff; }
+.simple-footer a { color: var(--color-primary); font-weight: 600; }
+body:has(.ballot-bar) .simple-footer { margin-bottom: 72px; }
+
+.vote-header { padding-block: clamp(20px,3vw,34px); }
+.vote-title { letter-spacing: -.055em; }
+.ballot-layout.one-office { display: block; padding-block: 22px 35px; }
+.voting-page { background: #f8faff; }
+.ballot-bar strong { font-size: 14px; }
+.profile-cover { height: 104px; background-size: cover; background-position: center; }
+.theme-coral { background-color: #f8cec1; background-image: repeating-radial-gradient(ellipse at 88% -190%, transparent 0 28px,#fff6 29px 30px,transparent 31px 44px),linear-gradient(115deg,#ffe4d5,#f7b5af); }
+.profile-bio { position: relative; text-align: center; margin-top: -38px; padding-inline: 15px; }
+.profile-bio > :first-child { margin-inline: auto; border: 4px solid white; box-shadow: 0 0 0 1px #0001; }
+.profile-bio .senate-meta { margin-top: 8px; }
+.profile-bio h2 { font-size: 25px; letter-spacing: -.045em; font-weight: 650; margin-block: 3px; overflow-wrap: anywhere; }
+.profile-bio > p:last-child { color: var(--color-muted); font-size: 13px; }
+.profile-content { padding-top: 12px; }
+.profile-tabs { justify-content: center; gap: clamp(3px,1.5vw,18px); }
+.profile-panel { min-height: 90px; }
+.stance-panel { background: var(--color-surface-soft); }
+.stance-panel:first-child { background: #f0f5fe; }
+.auth-art { background: linear-gradient(145deg,#eef5ff,#c2d9fa); }
+.auth-box { max-width: 330px; border-radius: 24px; }
+.receipt-ticket, .card-dark { background: #102b51; }
+.mesh-rule { background: linear-gradient(90deg,#6ba9fe,#1554c6); }
+.browser-check { margin-top: 15px; }
+@media (max-width: 800px) {
+    .senate-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero-copy { padding-right: 0; }
+}
+@media (max-width: 600px) {
+    .senate-shell, .cv-container { width: calc(100% - 32px); }
+    .home-content { padding-block: 16px 28px; }
+    .senate-hero { display: block; min-height: 0; border-radius: 18px; }
+    .hero-copy { position: relative; padding: 22px 19px 23px; }
+    .hero-copy h1 { max-width: 76%; font-size: clamp(32px,8.6vw,43px); margin-top: 12px; }
+    .hero-description { max-width: 67%; font-size: 13px; }
+    .hero-picture { position: absolute; z-index: 0; width: 32%; right: 1.5%; top: 26%; bottom: 24%; pointer-events: none; }
+    .hero-date { font-size: 12px; margin-block: 16px; }
+    .senate-grid, .ballot-layout:not(.one-office) .senate-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .senate-card { padding: 14px 16px 4px; }
+    .roster-heading { margin-bottom: 12px; }
+    .platform-teaser { margin-block: 10px; }
+    .profile-tabs button { font-size: 12px; }
+    .profile-cover { height: 90px; }
+    .ballot-bar .btn { font-size: 13px; }
+    .simple-footer > div { padding-right: 54px; }
+    .profile-content { padding-inline: 14px; }
+}
+@media (max-width: 360px) {
+    .senate-shell, .cv-container { width: calc(100% - 24px); }
+    .hero-description { max-width: 70%; }
+}
+
+/* The mobile ballot keeps the current decision and its controls together. */
+.office-form { padding-block: 24px 42px; }
+.office-page { min-width: 0; }
+.office-overline { display: block; font-size: 12px; color: var(--color-muted); font-weight: 600; }
+.office-name { display: block; margin-top: 2px; width: fit-content; scroll-margin-top: 85px; color: var(--color-ink); font-size: clamp(27px,4vw,38px); font-weight: 650; line-height: 1.14; letter-spacing: -.045em; }
+.office-instruction { line-height: 1.5; font-size: 15px; margin-top: 6px; }
+.office-instruction span { color: var(--color-muted); }
+.mobile-actions { display: flex; align-items: center; gap: 8px; min-height: 74px; padding-block: 10px; }
+.selection-status { margin-right: auto; display: grid; color: var(--color-ink); line-height: 1.3; }
+.selection-status span { font-size: 12px; color: var(--color-muted); }
+.mobile-actions .btn { min-height: 46px; padding: 8px 22px; }
+.step-back { min-height: 46px; min-width: 48px; color: var(--color-primary); font-weight: 600; }
+.ballot-bar { padding-bottom: env(safe-area-inset-bottom,0px); }
+.office-picker select { cursor: pointer; min-height: 44px; max-width: 100%; background-color: #fff; border: 1px solid var(--color-hairline); border-radius: 12px; color: var(--color-ink); font-size: 16px; padding: 7px 32px 7px 12px; }
+.roster-heading { align-items: center; }
+.office-picker { max-width: 100%; }
+.abstain-choice { min-height: 48px; margin-top: 14px; }
+.profile-tabs button { min-height: 48px; }
+.hero-copy h1 { max-width: 12em; }
+.info-disclosure summary, .account-trigger, .menu-toggle { min-height: 44px; }
+dialog.cv-dialog { padding-bottom: env(safe-area-inset-bottom,0px); }
+@media (max-width: 767px) {
+    .voter-site [data-chat-launcher] { display: none; }
+    .voter-site .mobile-help { display: inline-flex; }
+    .voter-site #mobile-navigation { max-height: calc(100dvh - 65px); overflow-y: auto; }
+    .voter-site #mobile-navigation a, .voter-site #mobile-navigation button { min-height: 44px; width: 100%; text-align: left; }
+    .voter-site .public-nav { gap: 6px; }
+    .voter-site .public-nav .account-trigger { display: none; }
+    .voter-site .simple-footer { padding-bottom: env(safe-area-inset-bottom,0px); }
+    body:has(.ballot-bar) .simple-footer { margin-bottom: calc(78px + env(safe-area-inset-bottom,0px)); }
+    .vote-header { padding-block: 14px; }
+    .vote-title { font-size: 30px; }
+    .office-form { padding-top: 18px; }
+    .ballot-grid { margin-top: 12px; }
+}
+@media (min-width: 768px) {
+    .mobile-help { display: none; }
+}
+.mobile-help { min-height: 44px; align-items: center; justify-content: center; padding-inline: 8px; font-weight: 600; font-size: 14px; color: var(--color-primary); }
+@media (max-width: 600px) {
+    .hero-copy h1 { max-width: 76%; }
+    .office-instruction span { display: block; font-size: 13px; }
+    .platform-button, .select-button { min-height: 46px; }
+    .profile-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .voter-site .roster-heading { gap: 10px; }
+    .voter-site .roster-heading h2 { font-size: 23px; }
+    .office-picker select { max-width: 145px; }
+    .receipt-code { overflow-wrap: anywhere; }
+    [role="dialog"][aria-label="Election help chat"] { height: 100dvh; padding-bottom: env(safe-area-inset-bottom,0px); }
+}
+@media (max-width: 360px) {
+    .mobile-actions { gap: 4px; }
+    .mobile-actions .btn { padding-inline: 14px; }
+    .selection-status span { max-width: 8em; }
+    .roster-heading h2 { width: 100%; }
+}
+.staff-candidates { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); gap: 10px; }
+.staff-candidate { display: flex; gap: 12px; align-items: center; min-height: 70px; border: 1px solid var(--color-hairline); padding: 14px; border-radius: 14px; background: white; }
+.staff-candidate strong, .staff-candidate small { display: block; overflow-wrap: anywhere; }
+.staff-candidate strong { color: var(--color-ink); }
+.staff-candidate small { margin-top: 3px; color: var(--color-muted); }
+.staff-candidate svg { margin-left: auto; }
+@media (max-width: 600px) {
+    .senate-hero .hero-copy h1 { max-width: 73%; }
+    .hero-picture { top: 15%; bottom: 16%; }
+    .voter-site .receipt-layout { gap: 14px; }
+    .voter-site :is(input,select,textarea):not([type=checkbox],[type=radio]) { font-size: 16px; }
+    .voter-site .confirm-card p { line-height: 1.5; }
+}
+
+/* Election desk and public standings */
+.staff-election {
+    border: 1px solid var(--color-hairline);
+    border-radius: 18px;
+    background: white;
+    padding: clamp(16px, 3vw, 24px);
+    overflow-wrap: anywhere;
+}
+.staff-settings summary, .staff-nav-extra summary { cursor: pointer; font-size: .875rem; font-weight: 600; color: var(--color-body); padding-block: 12px; }
+.staff-settings { border-top: 1px solid var(--color-hairline); }
+.staff-nav-extra { padding-inline: 12px; }
+.standings-shell { width: min(100%, 68rem); margin-inline: auto; padding: clamp(18px,4vw,42px) clamp(15px,3vw,28px); }
+.standings-title { line-height: 1.08; font-size: clamp(1.9rem,4vw,3rem); letter-spacing: -.035em; margin: 16px 0; overflow-wrap: anywhere; }
+.standings-summary { padding-block: 16px; border-block: 2px solid #315b8b; border-bottom: 1px solid var(--color-hairline); }
+.standings-summary .badge { padding: 0; background: transparent; text-transform: none; letter-spacing: normal; }
+.count-summary { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 12px; }
+.count-summary dt, .tally-note { font-size: .875rem; color: var(--color-muted); }
+.count-summary dd { margin-top: 2px; font-size: 1.25rem; font-weight: 600; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.count-summary small { font-size: .8125rem; font-weight: 400; color: var(--color-body); }
+.tally-note { margin-top: 16px; }
+.standings-grid { display: grid; gap: 28px; align-items: start; margin-top: 18px; }
+.standings-card { min-width: 0; border-top: 2px solid #315b8b; background: #fff; padding: 16px clamp(12px,2vw,22px); overflow-wrap: anywhere; }
+@media (min-width: 800px) { .standings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.tally-table { width: 100%; margin-top: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tally-table th, .tally-table td { text-align: right; padding: 9px 0 9px 12px; vertical-align: top; }
+.tally-table th:first-child { text-align: left; padding-left: 0; }
+.tally-table thead th { color: var(--color-muted); font-size: .8125rem; font-weight: 500; }
+.tally-table thead th:not(:first-child) { white-space: nowrap; }
+.tally-table tbody tr { border-top: 1px solid var(--color-hairline); }
+.tally-table tbody th { font-weight: 600; font-size: .9375rem; color: var(--color-ink); line-height: 1.4; }
+.tally-table tbody td { width: 1%; white-space: nowrap; font-size: .9rem; color: var(--color-ink); }
+.tally-table th small { display: block; margin-top: 2px; font-weight: 400; font-size: .8125rem; color: var(--color-muted); }
+.result-tag { display: inline-block; margin-left: .2em; color: #315b8b; font-weight: 500; font-size: .77rem; }
+.standing-track { display: block; width: 3.75rem; margin-top: 4px; height: 3px; background: var(--color-hairline-soft); }
+.standing-track span { display: block; height: 100%; background: #426d9d; }
+
+/* Only the content area scrolls, keeping Close and zoom controls in reach. */
+dialog:is(.candidate-dialog,.media-dialog) { --sheet-height: 94dvh; overflow: hidden; max-height: var(--sheet-height); padding: 0; }
+dialog.candidate-dialog { max-width: 44rem; }
+dialog.media-dialog { max-width: 64rem; }
+.candidate-dialog > div, .media-frame { display: flex; flex-direction: column; max-height: var(--sheet-height); overflow: hidden; }
+.profile-topbar { flex: none; }
+.profile-scroll, .media-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom,0px); }
+.profile-scroll { overflow-x: hidden; }
+@media (min-width: 640px) {
+    dialog:is(.candidate-dialog,.media-dialog) { --sheet-height: min(54rem,calc(100dvh - 2rem)); }
+    .profile-scroll, .media-scroll { scrollbar-gutter: stable; }
+}
+.stance-preview { display: block; width: 100%; max-height: min(36dvh,280px); object-fit: contain; background: var(--color-surface-soft); }
+.help-window { position: fixed; z-index: 1; inset: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr) auto; overflow: hidden; background: white; }
+.help-window header { gap: .65rem; }
+.help-scroll { min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 14px 16px; overflow-wrap: anywhere; }
+.help-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.help-prompts button { max-width: 100%; white-space: normal; text-align: left; }
+.help-composer { padding: 10px 14px max(12px,env(safe-area-inset-bottom,0px)); border-top: 1px solid var(--color-hairline); }
+@media (min-width: 768px) {
+    .chat-anchor { --chat-offset: 16px; }
+    .chat-anchor.chat-raised { --chat-offset: 85px; }
+    .help-window { inset: auto 16px var(--chat-offset) auto; width: min(380px,calc(100vw - 32px)); height: min(510px,calc(100dvh - var(--chat-offset) - 12px)); border: 1px solid var(--color-hairline); border-radius: 18px; box-shadow: 0 12px 40px #172d512b; }
+}
+.standings-filter:not([hidden]) { display: inline-flex; gap: 10px; align-items: center; font-size: .88rem; color: var(--color-body); margin-bottom: 8px; }
+.standings-filter select { max-width: 65vw; min-height: 44px; padding: 6px 32px 6px 12px; border: 1px solid var(--color-hairline); border-radius: 9px; background-color: white; font-weight: 600; }
+.help-header { background: var(--color-primary-tint); }
+.hero-picture img,.auth-box { filter: grayscale(1) sepia(1) saturate(4) hue-rotate(177deg) brightness(1.17) contrast(1.15); mix-blend-mode: multiply; }
+.home-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding: 6px 2px; }
+.home-shortcuts a { display: inline-flex; min-height: 44px; align-items:center; color: var(--color-primary); font-weight:600; font-size: .875rem; }
+.home-shortcuts a:hover { text-decoration: underline; }
+.office-switch { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; font-size:14px; font-weight:600; color:var(--color-ink); }
+.office-switch select { max-width:100%; min-height:44px; border-radius:8px; border:1px solid var(--color-hairline); padding:7px 32px 7px 10px; background-color:white; font-size:16px; }
+.office-instruction small { display:block; font-size:13px; color:var(--color-muted); }
+.office-instruction strong { color:var(--color-ink); }
+@media (hover:hover) { .ballot-grid .senate-card:not(:has(:checked)):hover { background:#f7f9fc; border-color:#96a2b3; } }
+.ballot-grid .senate-card:has(:focus-visible):not(:has(:checked)) { border-color:#98a4b6; }
+.select-button:has(:focus-visible),.platform-button:focus-visible { outline:2px dashed #5a4084; outline-offset:1px; }
+.profile-bio { display:flex; align-items:center; gap:12px; margin:0; text-align:left; padding:14px clamp(14px,4vw,24px) 0; }
+.profile-bio > :first-child { margin:0; border:0; box-shadow:none; }
+.profile-name { min-width:0; }
+.profile-name .senate-meta { margin-top:0; font-size:.8125rem; text-transform:none; letter-spacing:normal; }
+.profile-name h2 { font-size:clamp(20px,3vw,25px); line-height:1.18; }
+.profile-name p:last-child { font-size:13px; color:var(--color-muted); }
+.profile-cover { height:clamp(54px,9vh,80px); }
+@media (max-width:600px) {
+    .ballot-grid .senate-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px; padding:8px 12px; }
+    .ballot-grid .senate-id { grid-column:1; gap:9px; }
+    .ballot-grid .senate-id > :first-child { width:40px!important; height:40px!important; }
+    .ballot-grid .senate-id h3 { font-size:16px; margin-top:2px; }
+    .ballot-grid .platform-teaser { display:none; }
+    .ballot-grid .senate-actions { display:contents; }
+    .ballot-grid .select-button { grid-column:2; grid-row:1 / 3; flex-direction:column; align-self:stretch; justify-content:center; gap:4px; padding-inline:3px; min-width:54px; }
+    .ballot-grid .platform-button { grid-column:1; grid-row:2; width:fit-content; min-height:44px; font-size:12px; margin-left:49px; }
+    .ballot-grid .senate-meta { font-size:10px; }
+    .office-switch { margin-bottom:12px; }
+    .office-form { padding-top:12px; }
+    .home-shortcuts { gap:2px 15px; }
+}
+.staff-actions { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); margin-top:18px; }
+.staff-actions a { display:flex; align-items:center; gap:8px; min-height:46px; padding:9px 12px; border-radius:9px; border:1px solid var(--color-hairline); font-weight:600; font-size:14px; color:var(--color-primary); }
+.staff-actions a:hover { background:var(--color-primary-tint); }
+
+/* Public election notices and the sign-in desk. */
+.skip-link { position: fixed; z-index: 60; top: 8px; left: 8px; transform: translateY(-160%); padding: 10px 16px; border-radius: 5px; background: #fff; color: var(--color-primary); font-weight: 600; }
+.skip-link:focus { transform: none; }
+
+.auth-masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 65px; padding: 8px clamp(16px,4vw,64px); border-bottom: 1px solid var(--color-hairline); background: #fff; }
+.auth-masthead nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(10px,2vw,28px); }
+.auth-masthead nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-primary); font-size: .875rem; font-weight: 600; }
+.auth-masthead nav a:hover, .entry-profile:hover { text-decoration: underline; }
+.auth-layout { display: grid; min-height: calc(100dvh - 65px); grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.auth-notice { display: grid; align-items: center; padding: 42px clamp(28px,5vw,76px); border-right: 1px solid #c9daed; background: #e9f2fd; }
+.auth-notice-inner { width: min(100%,32rem); margin-inline: auto; }
+.auth-notice .auth-box { width: min(60%,218px); margin: 0 0 30px; }
+
+.auth-notice h2 { font-size: clamp(34px,3.8vw,58px); line-height: 1.07; letter-spacing: -.035em; color: #142e50; overflow-wrap: anywhere; }
+.auth-notice .badge, .senate-hero .badge, .staff-election > .badge, .register-entry .badge { width: fit-content; height: auto; padding: 0; background: transparent; border: 0; border-radius: 0; color: #264f7c; font-size: .8125rem; text-transform: none; letter-spacing: normal; }
+.schedule-at { color: var(--color-ink-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.auth-notice .badge { margin-bottom: 12px; }
+.auth-notice p { margin-top: 14px; font-size: .94rem; color: #304969; }
+.auth-form { display: grid; align-items: center; justify-items: center; min-width: 0; background: #fff; padding: 38px 24px; }
+.auth-form > div { width: min(100%,24rem); }
+.auth-title { font-size: 2.25rem; font-weight: 650; line-height: 1.1; letter-spacing: -.04em; }
+.auth-register { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--color-hairline); }
+.auth-register a, .auth-help { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-register p { color: var(--color-muted); font-size: .82rem; }
+.auth-help { display: none; }
+.auth-layout.account-layout { grid-template-columns: minmax(0,1fr); }
+.account-layout .auth-form { align-items: start; padding-block: clamp(24px,5vw,58px); }
+.account-layout .auth-form > div { width: min(100%,36rem); max-width: none; }
+.account-section { border-top: 2px solid #315b8b; padding-block: 20px; }
+.account-section h2 { font-size: 1.2rem; font-weight: 600; }
+.account-section form { max-width: 25rem; }
+.account-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; border-top: 1px solid var(--color-hairline); }
+.account-links a, .account-return { display: inline-flex; align-items: center; min-height: 44px; }
+.account-return { margin-top: 12px; }
+.senate-hero { border-radius: 10px; border-top: 3px solid #285587; background: #eaf2fd; }
+.hero-copy h1 { max-width: 15em; font-size: clamp(36px,4.4vw,62px); letter-spacing: -.043em; line-height: 1.04; }
+.hero-date { display: block; font-size: 15px; }
+.home-shortcuts { border-bottom: 1px solid var(--color-hairline); padding-block: 7px; }
+.directory-grid { display: grid; grid-auto-rows: 1fr; border-top: 2px solid #315b8b; }
+.directory-grid > li { min-width: 0; border-bottom: 1px solid var(--color-hairline); }
+.directory-entry, .ballot-entry { display: flex; align-items: stretch; justify-content: space-between; min-width: 0; background: #fff; }
+.directory-entry { height: 100%; gap: 8px; padding: 2px clamp(8px,2vw,22px); }
+.directory-entry .entry-identity { flex: 1; }
+.directory-number { min-width: 2ch; flex: none; color: var(--color-muted); font: .875rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.directory-entry .entry-text { flex: 1; }
+@media (min-width: 768px) {
+    .directory-entry .entry-text { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: baseline; gap: 18px; }
+}
+.entry-identity, .entry-choice { display: flex; min-width: 0; align-items: center; gap: 12px; }
+.entry-identity { padding-block: 10px; }
+.candidate-avatar { display: inline-flex; position: relative; width: var(--portrait-size); height: var(--portrait-size); align-items: center; justify-content: center; flex: none; overflow: hidden; border-radius: 50%; background: #e6ecf3; color: #25405d; font-size: calc(var(--portrait-size) * .34); line-height: 1; font-weight: 600; }
+.candidate-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.party-list { overflow-wrap: anywhere; }
+.entry-text { display: grid; min-width: 0; gap: 4px; }
+.entry-name { color: var(--color-ink); font-size: 1rem; font-weight: 600; line-height: 1.22; overflow-wrap: anywhere; }
+.entry-meta { font-size: .875rem; line-height: 1.4; color: var(--color-muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.entry-profile { align-self: center; flex: none; min-height: 44px; min-width: 48px; padding-inline: 5px; font-size: .82rem; font-weight: 600; color: var(--color-primary); }
+
+/* The personal election list and the public results index are short notices. */
+.election-register { width: min(calc(100% - 32px), 54rem); margin-inline: auto; padding-block: clamp(24px,5vw,58px) 48px; }
+.register-title { margin-bottom: 20px; font-size: clamp(1.85rem,3.6vw,2.7rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; }
+.register-list { overflow: hidden; padding-inline: clamp(16px,3vw,28px); background: white; border: 1px solid var(--color-hairline); border-radius: var(--radius-xl); }
+.register-entry:last-child { border-bottom: 0; }
+.register-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; padding: clamp(16px,2.5vw,26px) 0; border-bottom: 1px solid #cad5e3; }
+.register-entry > :first-child { min-width: 0; }
+.register-name { display: block; color: var(--color-ink); font-weight: normal; font-size: clamp(1.35rem,2.4vw,1.8rem); line-height: 1.17; overflow-wrap: anywhere; }
+.register-entry :is(.badge,.register-status) + .register-name { margin-top: 6px; }
+.register-status { display: block; font-size: .8125rem; font-weight: 600; color: #365779; }
+.register-date { display: block; margin-top: 6px; font-size: .875rem; color: var(--color-body); }
+.register-date .schedule-at { font-weight: 500; }
+.register-actions { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.register-actions .quiet-link { display: inline-flex; align-items: center; min-height: 44px; }
+.register-result svg { flex: none; color: var(--color-primary); }
+.register-result:hover .register-name, .register-result:focus-visible .register-name { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.register-empty { padding-block: 20px; }
+.register-empty p:first-child { color: var(--color-ink); font-weight: 600; }
+.register-empty p + p { margin-top: 4px; font-size: .875rem; color: var(--color-body); }
+
+/* A single office is a ruled roster. Native ballot controls and profiles are separate targets. */
+
+.mobile-ballot .cv-container, .review-page .cv-container { max-width: 860px; }
+.office-tools { scroll-margin-top: 76px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.office-tools .office-switch { min-width: 0; margin: 0; }
+.office-tools select { max-width: min(100%,18rem); font-size: .875rem; }
+.office-name { max-width: 100%; overflow-wrap: anywhere; }
+.office-name:focus { outline: none; }
+.office-name:focus-visible { outline: 2px dashed #506582; outline-offset: 3px; }
+.office-error { margin: 12px 0; padding: 8px 12px; border-left: 3px solid var(--color-tampered); color: #822f26; background: #fff6f2; font-size: .9rem; scroll-margin-top: 85px; }
+.office-instruction small { margin-top: 2px; }
+.ballot-roster { display: grid; grid-auto-rows: 1fr; margin-top: 17px; overflow: clip; border: 1px solid var(--color-hairline); border-radius: var(--radius-lg); }
+.ballot-entry { padding: 0 14px 0 0; gap: 8px; }
+.ballot-entry + .ballot-entry { border-top: 1px solid #d9e1eb; }
+.entry-choice { flex: 1; position: relative; min-height: 66px; padding: 9px 0 9px 15px; cursor: pointer; }
+.entry-choice .pick-symbol { flex: none; background: #fff; }
+.entry-choice input[type=radio] + .pick-symbol, .abstain-choice input[type=radio] + .choice-mark { border-radius: 50%; }
+.ballot-entry:has(input:checked) { background: #eaf2ff; box-shadow: inset 3px 0 0 #1957bf; }
+.entry-choice input:checked + .pick-symbol { background: #1758c0; border-color: #1758c0; }
+.entry-choice input:checked + .pick-symbol::after { content: ''; position: absolute; top: 2px; left: 5px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.entry-choice:has(input:disabled) { cursor: default; }
+.entry-choice input:disabled + .pick-symbol { border-style: dashed; }
+.entry-choice:has(input:focus-visible), .entry-profile:focus-visible { outline: 2px dashed #515579; outline-offset: -4px; }
+.abstain-choice { width: fit-content; max-width: 100%; margin-top: 16px; padding: 9px 14px; border-radius: 6px; }
+.abstain-choice > span:last-child { min-width: 0; }
+.abstain-choice strong, .abstain-choice small { display: block; }
+.abstain-choice small { margin-top: 2px; color: var(--color-muted); font-size: .8rem; overflow-wrap: anywhere; }
+.abstain-choice .choice-mark { border-radius: 4px; }
+.mobile-actions .selection-status { max-width: 48%; font-variant-numeric: tabular-nums; }
+.mobile-actions .selection-status span { font-size: inherit; color: inherit; }
+.office-form { padding-bottom: 5.5rem; }
+
+/* The review follows the order of a filled-in ballot, down to the final action. */
+.review-instruction { max-width: 65ch; margin-top: 10px; font-size: .95rem; line-height: 1.55; color: var(--color-body); }
+.review-wrap, .receipt-wrap { padding-block: 24px 36px; }
+.recovery-ticket { background: var(--color-canvas); color: var(--color-ink); padding: clamp(18px, 4vw, 30px); border: 1px solid var(--color-hairline); border-radius: var(--radius-xl); }
+.recovery-code-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; margin-top: 18px; }
+.recovery-code-list li { display: flex; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--color-hairline); }
+.recovery-code-list li > span { color: var(--color-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.recovery-code-list code { font: 600 .96rem/1.4 var(--font-mono, monospace); letter-spacing: .035em; }
+.review-sheet { background: #fff; border: 1px solid var(--color-hairline); border-radius: var(--radius-xl); }
+.sheet-heading, .sheet-office, .sheet-submit { padding: 14px clamp(14px,3vw,28px); }
+.sheet-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #c4d0df; }
+.sheet-heading h2 { font-size: clamp(1.3rem,2.3vw,1.75rem); line-height: 1.15; color: #193659; overflow-wrap: anywhere; }
+.sheet-heading > span, .sheet-position p, .sheet-choices small { font-size: .75rem; color: var(--color-muted); }
+.sheet-heading > span { white-space: nowrap; }
+.sheet-office { display: grid; grid-template-columns: minmax(110px,1fr) minmax(0,2.1fr) auto; gap: 12px; align-items: start; border-bottom: 1px solid #dce3ec; }
+.sheet-position h3 { font-weight: 650; overflow-wrap: anywhere; }
+.sheet-choices { display: grid; gap: 8px; }
+.sheet-choices li { display: flex; gap: 10px; align-items: center; min-height: 32px; }
+.sheet-choices li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.sheet-choices strong, .sheet-choices small { display: block; }
+.sheet-choices strong { font-size: .92rem; line-height: 1.3; font-weight: 550; }
+.sheet-abstained { font-style: italic; color: var(--color-body); }
+.sheet-office .edit-link { min-width: 44px; margin-top: -6px; }
+.sheet-submit { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.sheet-submit p { text-align: end; }
+.receipt-page .cv-container { max-width: 660px; }
+.receipt-ticket { padding: clamp(18px,3.5vw,32px); border-radius: var(--radius-xl); background: var(--color-surface-dark); box-shadow: var(--shadow-float); }
+.ticket-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ticket-heading h2 { font-size: 1.35rem; color: white; font-weight: 600; }
+.ticket-heading svg { color: #a9c5e8; }
+.ticket-instruction { margin-top: 6px; color: #e0eafb; font-size: .9rem; }
+.receipt-code { border: 0; border-radius: 0; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 17px 0; padding: 12px 0; border-block: 1px dashed #8196b466; background: transparent; font-size: clamp(14px,2.2vw,20px); }
+.ticket-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ticket-actions .btn { font-size: .875rem; padding-inline: 10px; box-shadow: none; }
+.receipt-status { margin-top: 20px; border-style: solid; gap: 4px; }
+.seal-badge { padding: 0; background: transparent; font-size: .9rem; }
+.receipt-status p { color: #dde8f8; }
+.ticket-verify { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 16px 0; }
+.ticket-verify p { max-width: 40ch; font-size: .875rem; line-height: 1.5; color: var(--color-body); }
+.verify-page { width: min(calc(100% - 32px),680px); margin: 0 auto; padding: clamp(20px,4vw,48px) 0 48px; }
+.verify-page .vote-title { margin: 0; }
+.verify-form { padding-top: 17px; }
+.verify-result + .verify-form { margin-top: 24px; border-top: 1px solid var(--color-hairline); }
+.verify-page .card-dark { background: var(--color-surface-dark); }
+
+.proof-explainer { margin-top: 12px; border-block: 1px solid var(--color-hairline); }
+.proof-explainer summary { align-content: center; min-height: 44px; }
+.proof-explainer[open] { padding-bottom: 16px; }
+
+/* Staff controls retain the order and permissions of the existing dashboards. */
+
+.staff-desk { margin-top: 20px; display: grid; gap: 20px; max-width: 52rem; }
+.staff-desk .staff-election { border-radius: var(--radius-xl); border: 1px solid var(--color-hairline); }
+.staff-election > h2 { margin-top: 8px; color: var(--color-ink); font-size: clamp(22px,2.5vw,30px); line-height: 1.15; font-weight: normal; }
+.staff-date, .staff-note { margin-top: 7px; font-size: .875rem; color: var(--color-muted); }
+.staff-note { font-size: .8rem; }
+.staff-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; border-top: 1px solid var(--color-hairline); }
+.staff-actions a { padding-inline: 0; border: 0; }
+.staff-actions a:hover { background: transparent; text-decoration: underline; }
+.publish-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 12px; padding: 12px 0; border-block: 1px solid var(--color-hairline); }
+.published-link { grid-column: 1 / -1; justify-self: start; }
+.published-link, .staff-profile-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.publish-row .btn { min-height: 44px; }
+.staff-profile-links { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 12px; margin-top: 6px; }
+.visibility-state { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: .875rem; color: var(--color-body); }
+.visibility-dot { width: 8px; height: 8px; border: 1.5px solid #66778d; border-radius: 50%; }
+.visibility-dot.is-visible { background: #286450; border-color: #286450; }
+
+@media (max-width: 767px) {
+    .auth-layout { display: block; min-height: 0; }
+    .auth-page { background: white; }
+    .auth-masthead nav a { font-size: .78rem; }
+    .auth-notice { display: none; padding: 16px; border-right: 0; border-bottom: 1px solid var(--color-hairline); }
+    .auth-notice.with-election { display: block; }
+    .auth-notice .auth-box { display: none; }
+    .auth-notice .badge { margin-bottom: 5px; }
+    .auth-notice h2 { font-size: 1.45rem; line-height: 1.14; }
+    .auth-notice p { font-size: .82rem; margin-top: 6px; }
+    .auth-notice-inner, .auth-form > div { max-width: 30rem; }
+    .auth-form { padding: 20px 16px; }
+    .auth-title { font-size: 1.9rem; }
+    .auth-page [data-chat-launcher] { display: none; }
+    .auth-help { display: inline-flex; margin-top: 6px; font-size: .8rem; }
+}
+@media (max-width: 600px) {
+    .hero-date { font-size: .86rem; }
+    .senate-hero .hero-copy h1 { max-width: none; font-size: clamp(29px,8.1vw,42px); }
+    .hero-picture { display: none; }
+    .directory-entry .entry-identity { gap: 8px; }
+    .register-entry:not(.register-result) { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .register-title { margin-bottom: 16px; }
+    .home-shortcuts { gap: 0 14px; }
+    .office-tools select { max-width: min(60vw,16rem); padding-left: 9px; }
+    .office-tools { margin-bottom: 6px; }
+    .entry-choice { gap: 9px; padding-left: 11px; }
+    .entry-choice .candidate-avatar { width: 36px; height: 36px; font-size: .87rem; }
+    .ballot-entry { gap: 2px; padding-right: 7px; }
+    .mobile-actions .selection-status strong { font-size: .8rem; }
+    .sheet-office { grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
+    .sheet-office .edit-link { grid-column: 2; grid-row: 1/3; }
+    .sheet-choices { grid-column: 1; }
+    .sheet-position { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+    .sheet-heading { align-items: start; }
+    .sheet-submit { align-items: stretch; }
+    .sheet-submit p { text-align: start; }
+    .review-instruction { font-size: .875rem; }
+    .review-wrap, .receipt-wrap { padding-block: 16px 24px; }
+    .receipt-code { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 17px; }
+    .ticket-verify { flex-wrap: wrap; gap: 10px; }
+}
+@media (max-width: 359px) {
+    .recovery-code-list { grid-template-columns: 1fr; }
+    .auth-masthead { gap: 4px; padding-inline: 12px; }
+    .auth-masthead .senate-brand { font-size: 1rem; gap: 5px; }
+    .auth-masthead nav { gap: 6px; }
+    .auth-masthead nav a { font-size: .72rem; }
+}
+
+@media print {
+    body:has(.receipt-page) > header, body:has(.receipt-page) > footer,
+    body:has(.receipt-page) .chat-anchor, .receipt-page :is(.voting-steps,.ticket-actions,.ticket-verify) { display: none; }
+    .receipt-page, .receipt-page .vote-header, .receipt-page .receipt-ticket { background: #fff; color: #17283d; }
+    .receipt-page .receipt-ticket { border: 1px solid #61748a; break-inside: avoid; }
+    .receipt-page .receipt-ticket :is(h2,p,.receipt-code,.seal-badge) { color: #17283d; }
+}

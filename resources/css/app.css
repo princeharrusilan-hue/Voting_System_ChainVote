@@ -1,0 +1,656 @@
+/*
+ * ChainVote styles. Every token below comes from DESIGN.md (project root).
+ * Structure, type and components: Coinbase analysis (awesome-design-md).
+ * Blue palette: Coinbase blue (action), Meta blues (mesh), IBM Carbon deep
+ * blues (ledger surfaces), Stripe navy/slate text and mesh technique,
+ * Figma color-block layout in blue tints.
+ * Do not add colors, shadows or radii that are not listed in DESIGN.md.
+ */
+@import 'tailwindcss';
+@import './senate.css';
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Action: Coinbase blue, one filled pill per band */
+    --color-primary: #0052ff;
+    --color-primary-active: #003ecc;
+    --color-primary-disabled: #a8c0f7;
+    --color-primary-tint: #eaf0ff;
+
+    /* Text: Stripe navy and slate (blue-tinted, never pure black) */
+    --color-ink: #0d253d;
+    --color-ink-secondary: #273951;
+    --color-body: #425466;
+    --color-muted: #5a6b82;
+    --color-muted-soft: #a8b4c4;
+    --color-on-dark-soft: #a6c8ff;
+
+    /* Surfaces & hairlines. Dark "ledger" surfaces are IBM Carbon deep blues. */
+    --color-canvas: #ffffff;
+    --color-surface-soft: #f5f8fc;
+    --color-surface-strong: #eaf0f7;
+    --color-surface-dark: #001d6c;
+    --color-surface-dark-elevated: #002d9c;
+    --color-hairline: #dde5ef;
+    --color-hairline-soft: #ebf0f6;
+
+    /* Gradient stops (Meta + Coinbase blues). Decorative only. */
+    --color-mesh-ice: #eaf0ff;
+    --color-mesh-sky: #9cc9ff;
+    --color-mesh-azure: #0091ff;
+    --color-mesh-facebook: #1876f2;
+    --color-mesh-cobalt: #0052ff;
+
+    /* Color blocks (Figma layout, blue tints). Large fills with navy text. */
+    --color-block-sky: #deeafd;
+    --color-block-ice: #eaf0ff;
+    --color-block-aqua: #d4f1fb;
+    --color-block-periwinkle: #dbe1ff;
+    --color-block-mist: #e6edf5;
+    --color-block-frost: #cfe0ff;
+
+    /* Semantic: text and dots only, never button fills */
+    --color-valid: #037a48;
+    --color-valid-dark: #6fdc8c;
+    --color-tampered: #da1e28;
+    --color-tampered-dark: #ff8389;
+    --color-pending: #8a6300;
+    --color-pending-dark: #f1c21b;
+
+    /* Shapes */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Stripe shadow tiers (navy-tinted). Nothing else. */
+    --shadow-soft: 0 1px 3px rgba(0, 45, 156, 0.08);
+    --shadow-float: 0 8px 24px rgba(0, 45, 156, 0.10), 0 2px 6px rgba(0, 45, 156, 0.05);
+    --shadow-modal: 0 24px 48px rgba(0, 29, 108, 0.24);
+
+    /* Display type: weight 400, negative tracking */
+    --text-display-xl: 56px;
+    --text-display-xl--line-height: 1;
+    --text-display-xl--letter-spacing: -1.4px;
+    --text-display-lg: 44px;
+    --text-display-lg--line-height: 1.09;
+    --text-display-lg--letter-spacing: -1px;
+    --text-display-sm: 32px;
+    --text-display-sm--line-height: 1.13;
+    --text-display-sm--letter-spacing: -0.4px;
+    --text-title-md: 18px;
+    --text-title-md--line-height: 1.33;
+    --text-caption: 12px;
+    --text-caption--line-height: 1.5;
+    --text-caption--letter-spacing: 0.4px;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    body {
+        @apply bg-canvas font-sans text-base text-body;
+    }
+
+    h1, h2, h3, h4 {
+        @apply text-ink;
+    }
+
+    ::selection {
+        background: var(--color-primary-tint);
+        color: var(--color-ink);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* ---- Buttons: every CTA is a pill ---------------------------------- */
+    .btn {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed;
+    }
+    .btn-sm {
+        @apply h-9 px-4 text-sm;
+    }
+    .btn-lg {
+        @apply h-14 px-8;
+    }
+    .btn-primary {
+        @apply bg-primary text-white active:bg-primary-active disabled:bg-primary-disabled hover:bg-primary-active;
+    }
+    .btn-secondary {
+        @apply bg-surface-strong text-ink hover:bg-hairline active:bg-hairline;
+    }
+    .btn-white {
+        @apply bg-canvas text-ink shadow-soft hover:bg-surface-soft;
+    }
+    .btn-dark {
+        @apply bg-surface-dark-elevated text-white hover:opacity-90;
+    }
+    .btn-outline-dark {
+        @apply border border-white/70 bg-transparent text-white hover:bg-white/10;
+    }
+    .btn-danger {
+        @apply border border-tampered bg-transparent text-tampered hover:bg-tampered/5;
+    }
+    .btn-text {
+        @apply inline-flex items-center gap-1 font-semibold text-primary hover:underline;
+    }
+
+    /* ---- Containers ---------------------------------------------------- */
+    .card {
+        @apply rounded-xl border border-hairline bg-canvas p-6 sm:p-8;
+    }
+    .card-flat {
+        @apply rounded-xl bg-surface-soft p-6;
+    }
+    .card-dark {
+        @apply rounded-xl bg-surface-dark p-6 text-white shadow-float sm:p-8;
+    }
+
+    /* ---- Color blocks (Figma): pastel tiles/sections with navy text ---- */
+    .block-tile {
+        @apply rounded-xl p-6 text-ink;
+    }
+    .block-sky { @apply bg-block-sky; }
+    .block-ice { @apply bg-block-ice; }
+    .block-aqua { @apply bg-block-aqua; }
+    .block-periwinkle { @apply bg-block-periwinkle; }
+    .block-mist { @apply bg-block-mist; }
+    .block-frost { @apply bg-block-frost; }
+    .block-tile .eyebrow,
+    .block-tile .text-muted,
+    .block-tile .text-body {
+        color: var(--color-ink-secondary);
+    }
+
+    /* ---- Type helpers ------------------------------------------------- */
+    .eyebrow {
+        @apply text-caption font-semibold tracking-[0.4px] text-primary uppercase;
+    }
+    .mono {
+        @apply font-mono font-medium tabular-nums;
+    }
+
+    /* ---- Forms -------------------------------------------------------- */
+    .label {
+        @apply mb-1.5 block text-sm font-semibold text-ink;
+    }
+    .input {
+        @apply block h-12 w-full rounded-md border border-hairline bg-canvas px-4 text-base text-ink placeholder:text-muted-soft focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none;
+    }
+    textarea.input {
+        @apply h-auto py-3 leading-relaxed;
+    }
+    .input-file {
+        @apply block w-full text-sm text-body file:mr-4 file:h-9 file:cursor-pointer file:rounded-full file:border-0 file:bg-surface-strong file:px-4 file:text-sm file:font-semibold file:text-ink hover:file:bg-hairline;
+    }
+    .checkbox {
+        @apply h-5 w-5 rounded-xs border-hairline text-primary focus:ring-primary;
+    }
+    .help {
+        @apply mt-1.5 text-sm text-muted;
+    }
+    .error {
+        @apply mt-1.5 text-sm font-medium text-tampered;
+    }
+
+    /* ---- Badges (pill, caption-strong) -------------------------------- */
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-3 py-1 text-caption font-semibold tracking-[0.4px] text-ink uppercase;
+    }
+    .dot {
+        @apply inline-block h-2 w-2 rounded-full;
+    }
+
+    /* ---- Tables (asset-row style: hairline dividers, no zebra) -------- */
+    .table {
+        @apply w-full text-left text-sm;
+    }
+    .table th {
+        @apply border-b border-hairline px-4 py-3 text-caption font-semibold tracking-[0.4px] text-muted uppercase;
+    }
+    .table td {
+        @apply border-b border-hairline-soft px-4 py-4 align-middle text-ink;
+    }
+    .table tr:last-child td {
+        @apply border-b-0;
+    }
+
+    /* ---- Hash chip ---------------------------------------------------- */
+    .hash {
+        @apply inline-flex items-center rounded-sm bg-surface-strong px-2 py-0.5 font-mono text-[13px] font-medium text-ink;
+    }
+    .hash-dark {
+        @apply inline-flex items-center rounded-sm bg-white/10 px-2 py-0.5 font-mono text-[13px] font-medium text-white;
+    }
+
+
+}
+
+/* ---- Gradient mesh (Stripe technique, blue stops) -------------------
+ * Ice, sky, azure, Facebook blue and Coinbase blue washed across the top.
+ * Saturated stops sit on the right; the left stays light so navy headlines
+ * keep strong contrast. ".mesh-soft" is the quieter version for page
+ * headers; ".mesh-dark" is the deep-blue night version.
+ */
+.mesh {
+    background:
+        radial-gradient(55% 85% at 100% 0%, rgba(0, 82, 255, 0.92) 0%, rgba(0, 82, 255, 0) 62%),
+        radial-gradient(40% 70% at 80% 6%, rgba(0, 145, 255, 0.75) 0%, rgba(0, 145, 255, 0) 66%),
+        radial-gradient(30% 42% at 94% 52%, rgba(24, 118, 242, 0.55) 0%, rgba(24, 118, 242, 0) 70%),
+        radial-gradient(45% 70% at 58% 0%, rgba(156, 201, 255, 0.8) 0%, rgba(156, 201, 255, 0) 70%),
+        radial-gradient(50% 80% at 18% 0%, rgba(212, 241, 251, 0.9) 0%, rgba(212, 241, 251, 0) 72%),
+        linear-gradient(180deg, #eaf0ff 0%, #f5f8fc 62%, #ffffff 100%);
+}
+.mesh-soft {
+    background:
+        radial-gradient(40% 120% at 100% 0%, rgba(0, 82, 255, 0.3) 0%, rgba(0, 82, 255, 0) 65%),
+        radial-gradient(30% 100% at 82% 0%, rgba(0, 145, 255, 0.25) 0%, rgba(0, 145, 255, 0) 70%),
+        radial-gradient(35% 110% at 60% 0%, rgba(156, 201, 255, 0.35) 0%, rgba(156, 201, 255, 0) 72%),
+        radial-gradient(45% 120% at 15% 0%, rgba(212, 241, 251, 0.6) 0%, rgba(212, 241, 251, 0) 75%),
+        linear-gradient(180deg, #f2f6ff 0%, #ffffff 100%);
+}
+.mesh-dark {
+    background:
+        radial-gradient(50% 90% at 100% 0%, rgba(0, 82, 255, 0.85) 0%, rgba(0, 82, 255, 0) 65%),
+        radial-gradient(35% 70% at 78% 0%, rgba(0, 145, 255, 0.45) 0%, rgba(0, 145, 255, 0) 70%),
+        radial-gradient(30% 60% at 95% 85%, rgba(24, 118, 242, 0.4) 0%, rgba(24, 118, 242, 0) 70%),
+        var(--color-surface-dark);
+}
+/* Thin gradient rule used on top of receipts, cards and page chrome */
+.mesh-rule {
+    background: linear-gradient(90deg, #9cc9ff 0%, #0091ff 35%, #1876f2 65%, #0052ff 100%);
+}
+
+/* ---- Platform viewer backgrounds (DESIGN.md "Background themes") ------ */
+.theme-minimal-light {
+    background-color: var(--color-canvas);
+    background-image:
+        linear-gradient(var(--color-hairline-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-hairline-soft) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+.theme-ink-dark {
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(0, 145, 255, 0.4) 0%, transparent 60%),
+        var(--color-surface-dark);
+}
+.theme-blue-gradient {
+    background:
+        radial-gradient(60% 60% at 90% 10%, rgba(0, 145, 255, 0.55) 0%, transparent 70%),
+        linear-gradient(135deg, #0052ff 0%, #003ecc 45%, #001d6c 100%);
+}
+.theme-mesh {
+    background:
+        radial-gradient(55% 85% at 100% 0%, rgba(0, 82, 255, 0.92) 0%, rgba(0, 82, 255, 0) 62%),
+        radial-gradient(40% 70% at 80% 6%, rgba(0, 145, 255, 0.75) 0%, rgba(0, 145, 255, 0) 66%),
+        radial-gradient(30% 42% at 94% 52%, rgba(24, 118, 242, 0.55) 0%, rgba(24, 118, 242, 0) 70%),
+        radial-gradient(45% 70% at 58% 0%, rgba(156, 201, 255, 0.8) 0%, rgba(156, 201, 255, 0) 70%),
+        radial-gradient(50% 80% at 18% 0%, rgba(212, 241, 251, 0.9) 0%, rgba(212, 241, 251, 0) 72%),
+        linear-gradient(180deg, #eaf0ff 0%, #f5f8fc 62%, #ffffff 100%);
+}
+.theme-geometric {
+    background-color: var(--color-surface-soft);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='42' viewBox='0 0 48 42'%3E%3Cpath d='M24 0 48 42H0z' fill='none' stroke='%239cc9ff' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 48px 42px;
+}
+.theme-school-colors {
+    background: linear-gradient(135deg, var(--school-primary, #0b6b3a) 0 52%, var(--school-secondary, #f4b000) 52% 100%);
+}
+.theme-custom {
+    background-color: var(--color-surface-dark);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Text always sits on a scrim so it stays readable on any background. */
+.scrim-light {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-ink);
+}
+.scrim-dark {
+    background: rgba(0, 29, 108, 0.84);
+    color: #ffffff;
+}
+
+/* Typing indicator for the chat widget */
+@keyframes cv-blink {
+    0%, 80%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+}
+.typing span {
+    animation: cv-blink 1.2s infinite both;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@layer components {
+    .cv-container { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+    .section-space { @apply scroll-mt-16 py-9 sm:py-12; }
+    .section-title { @apply text-2xl font-semibold tracking-tight text-ink sm:text-[28px]; }
+    .quiet-link, .edit-link, .profile-link {
+        @apply text-sm font-semibold text-primary underline-offset-4 hover:underline;
+    }
+    .icon-tile {
+        @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-tint text-primary;
+    }
+    .election-hero {
+        @apply relative isolate overflow-hidden border-b border-hairline;
+        background: linear-gradient(110deg, #f2f7ff 12%, #eaf0ff 57%, #d3e4ff);
+    }
+    .election-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(to right, #92b1ed3b 1px, transparent 1px), linear-gradient(#92b1ed3b 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: linear-gradient(110deg, transparent 22%, black);
+    }
+    .election-title {
+        @apply mt-4 max-w-[17ch] font-semibold text-ink;
+        font-size: clamp(2.2rem, 4.1vw, 3.7rem);
+        letter-spacing: -.055em;
+        line-height: 1.055;
+        overflow-wrap: anywhere;
+    }
+    .ballot-sheet {
+        @apply relative isolate rounded-lg border border-primary/15 bg-white px-5 pt-5 pb-3 sm:px-7 sm:pt-6 sm:pb-4;
+        box-shadow: 5px 5px 0 -1px #d9e6ff, 5px 5px 0 #abc7ee, 9px 9px 0 -1px #eaf0ff, 9px 9px 0 #b8cdeb;
+        border-top: 4px solid var(--color-primary);
+    }
+    .guide-card { @apply rounded-lg border border-hairline bg-white px-5 py-5 sm:p-6; }
+    .guide-card h3 { @apply mt-3 text-lg font-semibold tracking-tight; }
+    .guide-card p { @apply mt-1.5 text-sm leading-relaxed text-body; }
+    .info-disclosure { @apply rounded-md border border-hairline bg-white; }
+    .info-disclosure summary { @apply flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-ink; }
+    .info-disclosure[open] > summary svg { transform: rotate(180deg); }
+    .info-disclosure > p { @apply px-5 pb-4 text-sm leading-relaxed text-body; }
+    .voting-page { @apply min-h-[65vh] bg-surface-soft; }
+    .vote-header { @apply border-b border-hairline bg-white py-5 sm:py-7; }
+    .vote-title { @apply mt-3 text-[34px] leading-[1.1] font-semibold tracking-[-.04em] text-ink sm:text-[44px]; }
+    .vote-context { @apply mt-1.5 text-sm font-medium text-ink-secondary sm:text-base; }
+    .voting-steps { @apply flex flex-wrap items-center gap-y-2 text-xs font-medium text-muted; }
+    .voting-steps li { @apply inline-flex items-center gap-1.5; }
+    .voting-steps li + li::before { content: ''; @apply mx-2 h-px w-5 bg-hairline sm:mx-3 sm:w-8; }
+    .step-number { @apply flex h-5 w-5 items-center justify-center rounded-full border border-muted-soft bg-white font-mono text-[11px]; }
+    .step-current { @apply font-semibold text-primary; }
+    .step-current .step-number { @apply border-primary bg-primary text-white; }
+    .step-complete .step-number { @apply border-primary-tint bg-primary-tint text-primary; }
+    .ballot-layout { @apply grid items-start gap-5 pt-4 pb-10 sm:gap-7 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-9 lg:py-8; }
+    .office-rail, .review-list, .confirm-card, .receipt-help { @apply rounded-lg border border-hairline bg-white; }
+    .office-rail { @apply min-w-0 px-4 lg:sticky lg:top-20 lg:px-5 lg:py-4; }
+    .rail-title { @apply mb-2 text-base font-semibold text-ink; }
+    .office-links { @apply divide-y divide-hairline-soft; }
+    .office-links a { @apply flex min-h-11 items-center justify-between gap-2 py-2.5 text-sm font-medium text-ink hover:text-primary; }
+    .office-links a span + span { @apply shrink-0 text-xs font-normal; }
+    .office-section { @apply min-w-0; }
+    .office-heading { @apply flex w-fit scroll-mt-20 items-center gap-2.5 rounded-sm; }
+    .office-heading:focus { outline: none; }
+    .office-heading:focus-visible { outline: 2px dashed var(--color-ink); outline-offset: 3px; }
+    .office-number { @apply inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-sm border border-hairline bg-white px-1 font-mono text-xs font-medium text-muted; }
+    .office-title { @apply break-words text-2xl font-semibold tracking-tight text-ink; }
+    .office-rule { @apply mt-2.5 text-sm text-ink sm:text-base; }
+    .choice { @apply flex min-w-0 flex-col overflow-visible rounded-md border border-hairline bg-white; }
+    .choice-label { @apply relative flex flex-1 cursor-pointer items-center gap-3 rounded-t-md px-3.5 pt-3.5 pb-1.5 sm:px-4; }
+    .candidate-meta { @apply block text-xs leading-normal font-medium text-muted; }
+    .candidate-name { @apply mt-0.5 block text-base leading-tight font-semibold text-ink; overflow-wrap: anywhere; }
+    .choice-mark { @apply flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-muted-soft bg-white; }
+    .choice-mark svg, .choice-selected { display: none; }
+    .choice-actions { @apply flex items-center justify-between gap-1 px-3.5 sm:px-4; }
+    .profile-link { @apply inline-flex min-h-11 items-center gap-1; }
+    .choice-selected { @apply text-xs font-semibold text-primary; }
+    .abstain-choice { @apply relative mt-3 flex min-h-12 w-fit cursor-pointer items-center gap-3 rounded-sm border border-dashed border-muted-soft bg-white px-3.5 py-2; }
+    @media (hover: hover) {
+        .choice:has(.choice-label:hover input:enabled):not(:has(input:checked)), .abstain-choice:hover:not(:has(input:checked)) {
+            @apply border-muted bg-surface-soft;
+        }
+    }
+    .choice:has(input:checked), .abstain-choice:has(input:checked) {
+        @apply border-primary bg-primary-tint;
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+    .choice:has(input:checked) .choice-mark, .abstain-choice:has(input:checked) .choice-mark { @apply border-primary bg-primary text-white; }
+    .choice:has(input:checked) .choice-mark svg, .abstain-choice:has(input:checked) .choice-mark svg, .choice:has(input:checked) .choice-selected { display: block; }
+    .choice:has(input:focus-visible), .abstain-choice:has(input:focus-visible) {
+        outline: 2px dashed var(--color-ink);
+        outline-offset: 3px;
+    }
+    .choice-label:has(input:disabled) { cursor: not-allowed; }
+    .choice-label:has(input:disabled) .choice-mark { @apply border-dashed bg-surface-soft; }
+    .ballot-bar {
+        @apply fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-white;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .office-progress { @apply mt-1 block h-1 w-24 max-w-full appearance-none overflow-hidden rounded-full border-0 bg-hairline; }
+    .office-progress::-webkit-progress-bar { background: var(--color-hairline); }
+    .office-progress::-moz-progress-bar { background: var(--color-primary); }
+    .office-progress::-webkit-progress-value { background: var(--color-primary); }
+    .cv-dialog {
+        @apply fixed inset-x-0 top-auto bottom-0 mx-auto max-h-[94dvh] w-full max-w-none overflow-auto overscroll-contain rounded-t-xl border-0 bg-white p-0 text-body shadow-modal sm:inset-0 sm:m-auto sm:max-h-[88dvh] sm:w-[calc(100%-3rem)] sm:rounded-xl;
+    }
+    .cv-dialog::backdrop { background-color: rgb(13 37 61 / .52); }
+    .profile-topbar { @apply sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-hairline bg-white px-4 py-1 sm:px-6; }
+    .close-button { @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm px-2 text-sm font-semibold text-ink hover:bg-surface-soft; }
+    .profile-identity { @apply p-3 sm:p-4; }
+    .profile-content { @apply px-4 pb-6 sm:px-6; }
+    .profile-tabs { @apply flex justify-between gap-1 border-b border-hairline sm:justify-start sm:gap-4; }
+    .profile-tabs button { @apply min-h-12 cursor-pointer border-b-2 border-transparent px-1 py-2 text-[13px] font-semibold text-muted sm:px-2 sm:text-sm; }
+    .profile-tabs button[aria-selected=true] { @apply border-primary text-primary; }
+    .profile-panel { @apply mt-4 min-h-24 break-words; }
+    .profile-list { @apply divide-y divide-hairline-soft; }
+    .profile-list li { @apply py-3 first:pt-0; }
+    .profile-list h3 { @apply text-base font-semibold; }
+    .profile-list p { @apply mt-1 text-sm leading-relaxed text-body; }
+    .review-layout, .receipt-layout { @apply grid items-start gap-5 py-6 sm:gap-7 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:py-8; }
+    .review-list { @apply divide-y divide-hairline overflow-hidden; }
+    .review-office { @apply px-4 pt-1.5 pb-4 sm:px-6 sm:pb-5; }
+    .edit-link { @apply inline-flex min-h-11 items-center justify-center gap-1.5 px-1; }
+    .abstain-icon { @apply flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-muted-soft text-base text-muted; }
+    .confirm-card, .receipt-help { @apply p-5 sm:p-6; }
+    .confirm-card { @apply lg:sticky lg:top-20 lg:mt-[50px]; }
+    .receipt-ticket {
+        @apply relative min-w-0 overflow-hidden rounded-lg bg-surface-dark p-5 text-white shadow-float sm:p-8;
+        background: radial-gradient(ellipse at 100% 0%, #00349d, transparent 68%), var(--color-surface-dark);
+        border-top: 4px solid #81b7ff;
+    }
+    .receipt-icon { @apply inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/25 bg-white/10; }
+    .receipt-code {
+        @apply my-5 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-md border border-white/15 bg-black/10 px-4 py-4 font-mono text-[18px] font-medium tracking-wide text-white sm:grid-cols-4 sm:text-xl;
+        user-select: all;
+    }
+    .receipt-status { @apply flex flex-col items-start gap-2 border-t border-dashed border-white/35 pt-4; }
+    .receipt-status p { @apply max-w-prose text-sm leading-relaxed text-white; }
+    .seal-badge { @apply inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white; }
+}
+html:has(dialog[open]) { overflow: hidden; }
+html { scroll-padding-bottom: 5rem; }
+summary::-webkit-details-marker { display: none; }
+
+@media (max-width: 389px) {
+    .public-nav .account-trigger { min-height: 44px; max-width: 100%; padding-inline: 10px; }
+    .public-nav .menu-toggle { min-height: 44px; width: 44px; padding-inline: 0; flex-shrink: 0; }
+    .public-nav > a { gap: 7px; }
+}
+
+/* First-edition homepage and account screens. */
+.election-card-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem .75rem;
+}
+.election-card-heading .badge { justify-self: start; }
+.election-card-title { grid-column: 1 / -1; grid-row: 2; overflow-wrap: anywhere; }
+.election-deadline { grid-column: 2; grid-row: 1; text-align: right; }
+.home-candidate {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+.home-candidate:is(:hover, :focus-visible) .font-semibold { color: var(--color-primary); text-decoration: underline; }
+@media (min-width: 1024px) {
+    .guest-art { position: sticky; top: 0; height: max(620px, 100dvh); padding-bottom: 0; }
+}
+.guest-notice h2 { font-size: clamp(1.6rem, 3.5vw, 2.75rem); font-weight: 400; letter-spacing: -.025em; line-height: 1.1; margin-block: .65rem; }
+.guest-notice .schedule-at { font-weight: 500; }
+.guest-site .auth-title { font-size: var(--text-display-sm); font-weight: 400; letter-spacing: -.025em; }
+.guest-links a, .guest-links button { display: inline-flex; align-items: center; min-height: 44px; }
+.guest-site [data-chat-launcher] { display: none; }
+.voter-site [data-chat-launcher] {
+    width: 56px;
+    height: 56px;
+    background: var(--color-primary);
+    border: none;
+    color: #fff;
+    box-shadow: var(--shadow-float);
+}
+.voter-site:has(.home-hero) [data-chat-launcher] { display: flex; }
+@media (max-width: 639px) {
+    .home-hero > div { padding-block: 2.5rem; gap: 2rem; }
+    .home-hero .home-intro + div { min-width: 0; }
+    .election-deadline { font-size: .75rem; }
+    .guest-notice { border-radius: var(--radius-lg); background: var(--color-primary-tint); padding: 1rem; }
+}
+@keyframes chainvote-arrive {
+    from { opacity: .75; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+    .home-intro, .home-election, .ledger-illustration { animation: chainvote-arrive 380ms ease-out both; }
+    .home-election { animation-delay: 60ms; }
+    .btn { transition: background-color 150ms, box-shadow 150ms, transform 150ms; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+}
+
+/* The recovery switch keeps the same two hit targets as its indicator moves. */
+.recovery-tabs::before {
+    content: '';
+    grid-area: 1 / 1;
+    border-radius: inherit;
+    background: var(--color-canvas);
+    box-shadow: var(--shadow-soft);
+}
+.recovery-tabs[data-method="code"]::before { transform: translateX(calc(100% + .25rem)); }
+.recovery-tabs button { position: relative; grid-row: 1; }
+.recovery-tabs button:first-of-type { grid-column: 1; }
+.recovery-tabs button:last-of-type { grid-column: 2; }
+
+@keyframes chainvote-backplate {
+    from { translate: -14px 12px; rotate: -1deg; }
+    to { translate: 0 0; rotate: 4deg; }
+}
+@keyframes chainvote-tile {
+    from { opacity: .66; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes chainvote-sheet {
+    from { opacity: .45; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes chainvote-check {
+    0% { transform: scale(.86); }
+    55% { transform: scale(1.13); }
+    100% { transform: scale(1); }
+}
+@keyframes chainvote-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .election-backplate { animation: chainvote-backplate 620ms cubic-bezier(.22, 1, .36, 1) both; }
+    .tile-entered { animation: chainvote-tile 420ms ease-out backwards; }
+    .recovery-tabs::before { transition: transform 210ms cubic-bezier(.22, 1, .36, 1); }
+
+    .cv-dialog[open], .help-window, .receipt-ticket {
+        animation: chainvote-sheet 220ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .cv-dialog[open]::backdrop { animation: chainvote-backdrop 160ms ease-out; }
+    .profile-panel, .office-page, .recovery-methods > form,
+    #mobile-navigation, .home-hero details[open] > p {
+        animation: chainvote-arrive 175ms ease-out;
+    }
+    .ballot-entry { transition: background-color 140ms ease-out; }
+    .entry-choice input:checked + .pick-symbol, .abstain-choice input:checked + .choice-mark {
+        animation: chainvote-check 200ms ease-out;
+    }
+}
+@media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .tile-entered:nth-child(2) { animation-delay: 45ms; }
+    .tile-entered:nth-child(3) { animation-delay: 90ms; }
+    .tile-entered:nth-child(4) { animation-delay: 135ms; }
+}
+
+.bulk-removal { margin-top: 1.25rem; }
+.bulk-controls, .bulk-controls label, .bulk-signup, .confirmation-actions {
+    display: flex; align-items: center; gap: .65rem;
+}
+.bulk-controls { flex-wrap: wrap; column-gap: 1rem; }
+.bulk-controls label, .bulk-signup { min-height: 44px; font-size: .875rem; }
+.bulk-controls label { font-weight: 600; color: var(--color-ink); }
+.bulk-controls .btn { margin-inline-start: auto; }
+.bulk-controls .btn:disabled { color: var(--color-muted); border-color: var(--color-hairline); opacity: .7; cursor: default; }
+.bulk-signup[hidden] { display: none; }
+.bulk-signup input { flex: none; }
+.staff-confirmation {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(29rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xl);
+    background: var(--color-canvas);
+    color: var(--color-body);
+    box-shadow: var(--shadow-modal);
+}
+.staff-confirmation::backdrop { background: rgb(13 37 61 / .48); }
+.confirmation-content { padding: clamp(20px, 4vw, 30px); }
+.confirmation-content h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+#confirmation-message { margin-block-start: .65rem; font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+[data-confirm-selection] { margin-top: 1rem; font-size: .875rem; }
+[data-confirm-list] { margin-top: .4rem; max-height: min(11rem, 23dvh); overflow: auto; border-block: 1px solid var(--color-hairline); }
+[data-confirm-list] li { padding: .4rem .15rem; overflow-wrap: anywhere; }
+[data-confirm-list] li + li { border-top: 1px solid var(--color-hairline-soft); }
+.confirmation-actions { justify-content: flex-end; flex-wrap: wrap; margin-top: 1.5rem; }
+.confirm-destructive { background: #a52032; color: white; }
+.confirm-destructive:hover, .confirm-destructive:active { background: #86182a; }
+@media screen and (prefers-reduced-motion: no-preference) {
+    .staff-confirmation[open] { animation: chainvote-arrive 150ms ease-out; }
+}
