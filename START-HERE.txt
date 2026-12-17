@@ -1,0 +1,90 @@
+ChainVote for XAMPP — fresh local demo
+
+1. In File Explorer, right-click the ZIP and choose Extract All.
+   Use a new folder, for example D:\Projects\ChainVote_Ready.
+2. Open the extracted folder and double-click Start-ChainVote.bat.
+   The first run creates .env, a SQLite database, and sample accounts.
+3. Keep the window open and visit http://127.0.0.1:8002 in your browser.
+   That address opens Sign in. Open the public homepage directly at
+   http://127.0.0.1:8002/elections or select Election bulletin on Sign in.
+   Press Ctrl+C to stop. Double-click the launcher again to resume.
+
+Open on your phone
+1. Connect the PC and phone to the same private Wi-Fi.
+2. On the PC, double-click Start-on-Phone.bat. If Windows Firewall asks
+   about PHP, choose Private networks. Keep the window open.
+3. On the phone, type the exact http:// address printed in that window.
+   If several adapters are detected, type the Wi-Fi IPv4 address shown by
+   ipconfig on your PC. Both devices must be able to reach each other.
+
+Vote on your phone
+Sign in, then tap Vote next to your open election. You can also open the
+Election bulletin before signing in and choose Sign in to vote. Tap Profile
+to read a platform, experience, or In Favor / Against.
+Select candidates or Abstain for the current office, then tap Next.
+Use Back to revisit an office. Review ballot lists every choice. Tap Edit
+to return to an office, or Confirm and cast to receive your receipt.
+Use the office menu to answer or revisit any office. Tap Help for election questions.
+
+Party-lists and portraits
+In Admin, open Elections, choose the election, then select Edit beside a
+candidate. Enter the party-list or Independent, and choose Save changes.
+Students select individual candidates. The three sample President portraits
+are fictional. The Candidate photo field accepts a replacement.
+
+Text downloads
+After casting, use Download receipt to save the full verification code.
+On Verify receipt, enter the code and use Download verification to save
+the status at the time of that check. Under Account security, Download
+recovery codes saves the one-time codes while they are on screen.
+
+Demo logins
+Voter    2023-10001            Voter@12345
+Admin    admin@chainvote.test   Admin@12345
+COMELEC  comelec@chainvote.test Comelec@12345
+
+The launcher looks in D:\XAMPP\php, C:\xampp\php, and your PATH.
+You can also open PowerShell beside Start-ChainVote.bat and run:
+& "D:\XAMPP\php\php.exe" .\start.php
+
+Requirements: PHP 8.2 or newer with PDO SQLite. The launcher loads
+the required XAMPP extensions from its ext folder when available.
+Laravel's dependencies and the built CSS and JavaScript are included.
+The demo uses SQLite, so you can leave Apache and MySQL stopped.
+
+For the original MySQL installation instructions, see README.md.
+
+Share live results
+Sign in as COMELEC and open the dashboard. On an active election, click
+Show live results, then View public results. Voters can open Results without signing
+in. Hide live results removes the public standings on their next refresh.
+Graphs check for updates every 15 seconds and include sealed ballots.
+Closed elections show final results automatically.
+
+Updating an existing project
+Stop the old server. Keep a backup of the entire old project. Extract
+this version into a separate folder. To keep an existing XAMPP-ready demo,
+before the first start copy your old .env, database/database.sqlite, and
+storage/app into the new project, preserving filenames and subfolders.
+For an existing MySQL project, retain your .env and database, start MySQL,
+and run this from the new project folder in PowerShell:
+& "D:\XAMPP\php\php.exe" artisan storage:link
+& "D:\XAMPP\php\php.exe" artisan serve --port=8002
+The batch launchers are for the SQLite demo.
+
+Removing graduates or other records
+Sign in as Admin and open Voters. Select the accounts and click Remove
+selected. The confirmation lists each name and the expected outcome.
+Accounts with any voting history are deactivated. Unused accounts are
+deleted. To prevent those students from signing up again, also check
+the option to remove their whitelist entries before confirming.
+Voter whitelist supports bulk removal of unclaimed entries. Elections
+supports bulk deletion of drafts. Select eligible on this page affects
+only rows on the current page of the list.
+
+To remove students across every page, open Admin > Voters. Clear the
+search and choose Remove all voters, or search first to limit removal
+to matching students. Review the totals, choose whether to revoke signup
+for deleted accounts, then confirm. Admin and COMELEC accounts are excluded.
+For students who never signed up, open Voter whitelist and choose Remove
+all unclaimed entries. Review the total and confirm.
