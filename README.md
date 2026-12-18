@@ -1,5 +1,7 @@
 # ChainVote
 
+[![Sponsor via GCash](https://raw.githubusercontent.com/princeharrusilan-hue/Chestpenser/main/docs/sponsor.svg)](https://github.com/princeharrusilan-hue/Chestpenser/blob/main/SPONSOR.md)
+
 ChainVote is a student council election system built with Laravel, Blade, Tailwind CSS, and Alpine.js. Students can compare candidates, vote one office at a time, and use a receipt to check that their ballot was recorded. The same election works on phones and desktop browsers.
 
 ![ChainVote homepage showing the current student council election, deadline, and receipt verification link](docs/screenshots/Election_bulletin_Desktop.webp)
