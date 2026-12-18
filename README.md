@@ -162,3 +162,7 @@ config/voting.php         school colors, upload limits
 config/chatbot.php        driver, model, limits, retention
 docs/                     PLAN.md (architecture, ERD, routes), design source, screenshots
 ```
+
+---
+
+© 2026 Prince Harry Silan (PrinsHarrySilan) · [MIT License](LICENSE)
